@@ -2,7 +2,7 @@
 """Minimal MCP client for Empire Security: initialize, then tools/list. Standard library only."""
 import json, urllib.request
 URL = "https://security.eliteaiempire.com/mcp"
-H = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
+H = {"User-Agent": "mcp-example/1.0", "Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
 def call(body, extra=None):
     req = urllib.request.Request(URL, data=json.dumps(body).encode(), headers={**H, **(extra or {})}, method="POST")
     with urllib.request.urlopen(req, timeout=20) as r:
